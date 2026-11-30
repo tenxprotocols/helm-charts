@@ -1,13 +1,24 @@
-# Inbound P2P on the nodes' own IPs (hostPort) for the L1 node and the DAL node.
+---
+# Inbound P2P on the Kubernetes node's own IP (hostPort) for the L1 node and
+# the DAL node. No attester profile, so the DAL doesn't wait for a bootstrapped
+# node and both pods become Ready in a CI cluster.
 global:
   network: ghostnet
+  protocol: "PtTallinn"
 node:
-  storage: { size: 1Gi, storageClass: "" }
-  p2p: { port: 9732, hostPort: true }
+  storage:
+    size: 1Gi
+    storageClass: ""
+  p2p:
+    port: 9732
+    hostPort: true
 dal:
   enabled: true
-  storage: { size: 1Gi, storageClass: "" }
-  attesterProfiles: ["tz1ikovWRwNJ7KHUox3rgNB1LCPhUsf5SGFN"]
-  p2p: { port: 11732, hostPort: true }
+  storage:
+    size: 1Gi
+    storageClass: ""
+  p2p:
+    port: 11732
+    hostPort: true
 baker:
   enabled: false
