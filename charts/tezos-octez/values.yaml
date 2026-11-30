@@ -1,3 +1,4 @@
+---
 # Default values for tezos-octez.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
@@ -112,6 +113,13 @@ node:
     port: 8732
   p2p:
     port: 9732
+    # Also bind the P2P port on the Kubernetes node (hostPort), so peers can
+    # connect in on the node's own IP. Needs nodes with external IPs and a
+    # firewall rule for the port. Outbound connections already leave from the
+    # node's IP, so peers learn <node IP>:<port> and can dial back; no public
+    # address flag is needed. Two pods can't share a hostPort on one node, so
+    # give each release on a cluster its own port (e.g. 9732, 9733, ...).
+    hostPort: false
   metrics:
     enabled: true
     port: 9932
@@ -435,6 +443,12 @@ dal:
     port: 10732
   p2p:
     port: 11732
+    # Bind `port` on the Kubernetes node (hostPort) so peers can connect in on
+    # the node's own IP: each pod egresses and is reached on its node's IP, so
+    # peers learn the right address without --public-addr. All replicas use the
+    # same port; Kubernetes never places two of them on one node. Mutually
+    # exclusive with portPrefix and external (those are for shared-IP setups).
+    hostPort: false
     # Per-pod listen/announced p2p port as <portPrefix><ordinal>, e.g. "1173"
     # -> 11730, 11731, ... (max 10 replicas). Set this whenever replicas
     # share an egress IP (Cloud NAT): remote octez peers dedup connections by

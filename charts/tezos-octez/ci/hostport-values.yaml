@@ -1,0 +1,35 @@
+---
+# ct-values.yaml plus node.p2p.hostPort: the install test binds the node's
+# P2P port on the kind node. The DAL's hostPort path is covered by lint only:
+# like ct-values, this keeps the DAL and the snapshot download off, so the
+# release becomes Ready in CI.
+global:
+  network: ghostnet
+  protocol: "PtTallinn"
+
+node:
+  enabled: true
+  image:
+    tag: "octez-v24.2"
+  storage:
+    size: 1Gi
+    storageClass: ""
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "2Gi"
+    limits:
+      cpu: "2"
+      memory: "4Gi"
+  p2p:
+    port: 9732
+    hostPort: true
+
+baker:
+  enabled: false
+
+dal:
+  enabled: false
+
+snapshot:
+  enabled: false

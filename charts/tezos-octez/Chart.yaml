@@ -1,3 +1,4 @@
+---
 apiVersion: v2
 name: tezos-octez
 description: A Helm chart for running a Tezos Octez node and baker
@@ -9,4 +10,4 @@ maintainers:
 
 type: application
 version: 4.1.0
-appVersion: "octez-v24.4"
+appVersion: "octez-v26.0"
