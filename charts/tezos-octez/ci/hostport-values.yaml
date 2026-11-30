@@ -1,0 +1,13 @@
+# Inbound P2P on the nodes' own IPs (hostPort) for the L1 node and the DAL node.
+global:
+  network: ghostnet
+node:
+  storage: { size: 1Gi, storageClass: "" }
+  p2p: { port: 9732, hostPort: true }
+dal:
+  enabled: true
+  storage: { size: 1Gi, storageClass: "" }
+  attesterProfiles: ["tz1ikovWRwNJ7KHUox3rgNB1LCPhUsf5SGFN"]
+  p2p: { port: 11732, hostPort: true }
+baker:
+  enabled: false

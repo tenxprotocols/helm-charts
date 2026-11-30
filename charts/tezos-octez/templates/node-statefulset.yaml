@@ -150,6 +150,9 @@ spec:
               protocol: TCP
             - name: p2p
               containerPort: {{ .Values.node.p2p.port }}
+              {{- if .Values.node.p2p.hostPort }}
+              hostPort: {{ .Values.node.p2p.port }}
+              {{- end }}
               protocol: TCP
             {{- if .Values.node.metrics.enabled }}
             - name: metrics

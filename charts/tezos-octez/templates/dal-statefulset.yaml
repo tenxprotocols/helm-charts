@@ -1,4 +1,7 @@
 {{- if .Values.dal.enabled -}}
+{{- if and .Values.dal.p2p.hostPort (or .Values.dal.p2p.portPrefix .Values.dal.p2p.external.enabled) }}
+{{- fail "dal.p2p.hostPort can't be combined with dal.p2p.portPrefix or dal.p2p.external (those are for replicas sharing one IP)" }}
+{{- end }}
 {{- $allProfiles := concat (.Values.dal.attesterProfiles | default list) (.Values.dal.operatorProfiles | default list) -}}
 apiVersion: apps/v1
 kind: StatefulSet
@@ -158,6 +161,9 @@ spec:
             # the per-pod port numerically).
             - name: p2p
               containerPort: {{ .Values.dal.p2p.port }}
+              {{- if .Values.dal.p2p.hostPort }}
+              hostPort: {{ .Values.dal.p2p.port }}
+              {{- end }}
               protocol: TCP
             {{- if .Values.dal.metrics.enabled }}
             - name: metrics
