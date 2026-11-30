@@ -1,3 +1,4 @@
+---
 global:
   network: ghostnet
   protocol: "PtTallinn"
