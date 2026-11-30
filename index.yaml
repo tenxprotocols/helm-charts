@@ -328,6 +328,20 @@ entries:
     version: 1.0.0
   tezos-octez:
   - apiVersion: v2
+    appVersion: octez-v26.0
+    created: "2026-11-30T21:29:09.954327313Z"
+    description: A Helm chart for running a Tezos Octez node and baker
+    digest: 3a74595ad758638eefa87bbee76de4ed1a68e2c9faf0fe9135938be447ed02bc
+    maintainers:
+    - email: software@tenx.inc
+      name: tenxprotocols
+      url: https://github.com/tenxprotocols
+    name: tezos-octez
+    type: application
+    urls:
+    - https://github.com/tenxprotocols/helm-charts/releases/download/tezos-octez-4.2.0/tezos-octez-4.2.0.tgz
+    version: 4.2.0
+  - apiVersion: v2
     appVersion: octez-v24.4
     created: "2026-07-21T18:19:03.665168268Z"
     description: A Helm chart for running a Tezos Octez node and baker
@@ -720,4 +734,4 @@ entries:
     urls:
     - https://github.com/tenxprotocols/helm-charts/releases/download/valkey-0.2.0/valkey-0.2.0.tgz
     version: 0.2.0
-generated: "2026-08-19T02:25:13.255790916Z"
+generated: "2026-11-30T21:29:09.954612054Z"
