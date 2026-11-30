@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.2.0](https://github.com/tenxprotocols/helm-charts/compare/tezos-octez-v4.1.0...tezos-octez-v4.2.0) (2026-11-30)
+
+
+### Features
+
+* **tezos-octez:** optional hostPort for node and DAL P2P ([cf01990](https://github.com/tenxprotocols/helm-charts/commit/cf019900a15b3fa2aae997b81e9478214ff71115))
+* **tezos-octez:** optional hostPort for node and DAL P2P ([#79](https://github.com/tenxprotocols/helm-charts/issues/79)) ([363af22](https://github.com/tenxprotocols/helm-charts/commit/363af223c1de0920abde5ea273fe84f79bd7ab42))
+
 ## [4.1.0](https://github.com/tenxprotocols/helm-charts/compare/tezos-octez-v4.0.0...tezos-octez-v4.1.0) (2026-07-21)
 
 
